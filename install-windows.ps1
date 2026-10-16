@@ -169,8 +169,8 @@ function Invoke-Settings([string]$Path) {
         return
     }
     $desired = @(
-        @{ key = $CommandKey; action = 'selectCommand'; id = 'User.BashTerminalIntegration.SelectPreviousCommand' },
-        @{ key = $OutputKey; action = 'selectOutput'; id = 'User.BashTerminalIntegration.SelectPreviousOutput' }
+        @{ key = $CommandKey; action = 'selectCommand'; id = 'User.TerminalCommandTools.SelectPreviousCommand' },
+        @{ key = $OutputKey; action = 'selectOutput'; id = 'User.TerminalCommandTools.SelectPreviousOutput' }
     )
     $entries = @()
     $createdCollections = @()

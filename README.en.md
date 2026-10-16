@@ -1,19 +1,21 @@
-# Bash Terminal Integration
+# Terminal Command Tools
 
 [English](README.en.md) | [Polski](README.md) · License: [MIT](LICENSE)
+
+**Releases:** [download the latest ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
 
 Select individual commands and their output in Windows Terminal, including inside SSH sessions. The Linux installer adds system-wide Bash shell integration; the Windows installer adds the keyboard shortcuts. Both parts are needed for remote Bash sessions.
 
 ## 1. Download on the Linux server
 
 ```bash
-git clone https://github.com/Artllex/bash-terminal-integration.git
-cd bash-terminal-integration
+git clone https://github.com/Artllex/terminal-command-tools.git
+cd terminal-command-tools
 ```
 
 This repository is private. Cloning requires repository access and GitHub authentication. For Git over HTTPS, use a credential manager or token rather than your GitHub account password. Do not put a token into a command URL.
 
-Alternatively, download **Code → Download ZIP** from GitHub while signed in, extract it and transfer the files to the server. Installation itself does not require Git: `install.sh` is sufficient. Include `verify.sh` in the same directory for tests.
+Alternatively, download `terminal-command-tools-<version>.zip` from [Releases](https://github.com/Artllex/terminal-command-tools/releases/latest) while signed in, extract it and transfer the files to the server. The release includes `SHA256SUMS.txt` for download verification. Installation itself does not require Git: `install.sh` is sufficient. Include `verify.sh` in the same directory for tests.
 
 ## 2. Install Bash integration on the server
 
@@ -193,6 +195,32 @@ Look for `__tcm_prompt` in the hooks and `133` markers in the prompts. Do not re
 - The continuation prompt (`PS2`) is blank so multiline commands can be selected without extra prompt text.
 - Command exit codes are not reported for marker colouring.
 - Setting `TERMINAL_COMMAND_MARKS_DISABLE=1` before starting a new Bash skips integration. It does not strip markers from a prompt inherited from an already integrated shell.
+
+## Packages and releases
+
+The current version is recorded in `VERSION`. Release ZIPs include both installers, tests, English and Polish instructions, and the license. This repository remains private: releases and downloads require repository access.
+
+Check a downloaded ZIP on Windows:
+
+```powershell
+Get-FileHash .\terminal-command-tools-1.0.0.zip -Algorithm SHA256
+```
+
+Compare the result with `SHA256SUMS.txt`. On Linux:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Maintainers can build the package from committed sources:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1
+```
+
+Files are written to `dist/`. The script archives committed `HEAD` and refuses to build with changes in tracked files. A GitHub release points to tag `v<version>` at the same commit.
+
+The former project name was `bash-terminal-integration`. Existing `terminal-command-marks` installation paths, backups and ownership ledgers remain compatible so checking and uninstallation continue to work.
 
 ## License and references
 

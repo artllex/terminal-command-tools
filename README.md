@@ -1,19 +1,21 @@
-# Bash Terminal Integration
+# Terminal Command Tools
 
 [Polski](README.md) | [English](README.en.md) · Licencja: [MIT](LICENSE)
+
+**Wydania:** [pobierz najnowszą paczkę ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
 
 Integracja Basha umożliwiająca zaznaczanie poszczególnych poleceń i ich wyników w Windows Terminal, również przez SSH. Instalacja obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych Basha. Zachowuje wygląd promptu.
 
 ## 1. Pobierz na serwer Linux
 
 ```bash
-git clone https://github.com/Artllex/bash-terminal-integration.git
-cd bash-terminal-integration
+git clone https://github.com/Artllex/terminal-command-tools.git
+cd terminal-command-tools
 ```
 
 Repozytorium jest prywatne: potrzebujesz dostępu do niego i uwierzytelnienia GitHub. Przy HTTPS użyj menedżera poświadczeń lub tokena, nie hasła konta GitHub. Nie umieszczaj tokena w adresie polecenia.
 
-Alternatywnie pobierz **Code → Download ZIP** na zalogowanym koncie GitHub, rozpakuj archiwum i prześlij pliki na serwer. Instalator nie wymaga Gita: wystarczy `install.sh`. Do testów dołącz `verify.sh` w tym samym katalogu.
+Alternatywnie pobierz `terminal-command-tools-<wersja>.zip` z [Releases](https://github.com/Artllex/terminal-command-tools/releases/latest) na zalogowanym koncie GitHub, rozpakuj archiwum i prześlij pliki na serwer. Wydanie zawiera też `SHA256SUMS.txt` do sprawdzenia pobranego pliku. Instalator nie wymaga Gita: wystarczy `install.sh`. Do testów dołącz `verify.sh` w tym samym katalogu.
 
 ## 2. Zainstaluj
 
@@ -211,6 +213,32 @@ W hookach powinna występować funkcja `__tcm_prompt`, a w promptach znaczniki `
 - Ustawienie `TERMINAL_COMMAND_MARKS_DISABLE=1` przed uruchomieniem nowego Basha pomija integrację. Nie usuwa znaczników z odziedziczonego promptu już zintegrowanej powłoki.
 
 Mechanizm korzysta ze [znaczników OSC 133 opisanych przez Microsoft](https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration).
+
+## Paczki i wydania
+
+Aktualna wersja znajduje się w pliku `VERSION`. ZIP w Releases zawiera instalatory Linux/Windows, testy, obie instrukcje i licencję. Repozytorium pozostaje prywatne: wydania i ich pliki wymagają dostępu do niego.
+
+Sprawdzenie pobranej paczki na Windows:
+
+```powershell
+Get-FileHash .\terminal-command-tools-1.0.0.zip -Algorithm SHA256
+```
+
+Porównaj wynik z `SHA256SUMS.txt`. Na Linux:
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+Odtworzenie paczki z zatwierdzonej wersji źródeł przez maintenera:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1
+```
+
+Pliki powstaną w `dist/`. Skrypt pakuje zatwierdzony `HEAD`; odmawia budowania przy zmianach w śledzonych plikach. Wydanie GitHub wskazuje tag `v<wersja>` tego samego commita.
+
+Wcześniejsza nazwa projektu to `bash-terminal-integration`. Techniczne nazwy `terminal-command-marks` w istniejących instalacjach, kopiach i plikach stanu pozostają zgodne, aby nadal działało ich sprawdzanie i odinstalowanie.
 
 ## Licencja
 

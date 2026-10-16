@@ -1,8 +1,13 @@
-Bash Terminal Integration
+Terminal Command Tools
 
 Polska instrukcja krok po kroku: README.md
 Complete English instructions: README.en.md
 License: MIT (LICENSE)
+
+Releases / wydania:
+  https://github.com/Artllex/terminal-command-tools/releases/latest
+  ZIP: terminal-command-tools-<version>.zip
+  Download checksum / suma kontrolna: SHA256SUMS.txt
 
 Linux server / serwer Linux:
   sudo bash install.sh
