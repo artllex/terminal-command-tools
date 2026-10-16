@@ -4,7 +4,7 @@
 
 **Releases:** [download the latest ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
 
-Select individual commands and their output in Windows Terminal, including inside SSH sessions. The Linux installer adds system-wide Bash shell integration; the Windows installer adds the keyboard shortcuts. Both parts are needed for remote Bash sessions.
+Select individual commands and their output in Windows Terminal or the dedicated Ubuntu/WezTerm launcher, including inside SSH sessions. Install system-wide Bash integration on the machine running the shell, and configure the appropriate terminal client with the Windows or Ubuntu desktop installer.
 
 ## 1. Download on the Linux server
 
@@ -28,6 +28,51 @@ Enter the server administrator password when prompted. The installer prints a ba
 **Disconnect and reconnect SSH** to activate the integration. No server restart is required. Existing shells and output printed before activation do not receive markers retroactively.
 
 The integration covers all users whose interactive Bash sessions read the normal system startup files. Their prompt text and colours are preserved.
+
+## Shortcuts on the Ubuntu desktop
+
+The default **GNOME Terminal** does not expose Windows Terminal's previous-command/output selection actions. Assigning keys through `gsettings` cannot add that capability. The Ubuntu installer therefore creates a separate **Terminal Command Tools (WezTerm)** application, leaving the default terminal and its settings unchanged.
+
+On the Ubuntu desktop computer, run from the extracted package:
+
+```bash
+sudo bash install.sh
+bash install-ubuntu.sh --install-wezterm
+```
+
+The first command installs Bash markers. The second optionally installs native WezTerm from the [upstream signed APT repository](https://wezterm.org/install/linux.html#using-the-apt-repo) and creates the current user's launcher. **Do not run the second command through sudo**: it requests elevation only for package installation.
+
+`--install-wezterm` may install `ca-certificates`, `curl`, `gnupg`, and `wezterm`, plus `/usr/share/keyrings/wezterm-fury.gpg` and `/etc/apt/sources.list.d/wezterm.list`. If WezTerm is already available, packages and repositories are not changed. If you already have a native `wezterm` executable, just run:
+
+```bash
+bash install-ubuntu.sh
+```
+
+Open **Terminal Command Tools (WezTerm)** from the application menu, or run:
+
+```bash
+~/.local/bin/terminal-command-tools
+```
+
+- **Ctrl+Shift+I** selects the last command.
+- **Ctrl+Shift+O** selects its output.
+- **Ctrl+Shift+C** copies the selection and leaves copy mode.
+- **Esc** leaves selection mode without copying.
+
+Use the `echo` check below. These shortcuts work in this application, not in a separate GNOME Terminal window. SSH destinations also need Bash markers. Wait for the prompt to return; old output and full-screen applications are not supported by these actions.
+
+The isolated profile does not import or modify your `~/.wezterm.lua`, GNOME settings, or desktop-wide shortcuts. Each launcher invocation starts a separate process with this profile. Requirements: a graphical desktop, Python 3, and native WezTerm `20230320-124340-559cb7b0` or newer. Flatpak is not automatically supported.
+
+Check or remove the launcher:
+
+```bash
+bash install-ubuntu.sh --check
+bash install-ubuntu.sh --uninstall
+```
+
+Owned files: `~/.config/terminal-command-tools/wezterm.lua`, `~/.config/terminal-command-tools/installation.json`, `~/.local/bin/terminal-command-tools`, and `~/.local/share/applications/terminal-command-tools.desktop`. `XDG_CONFIG_HOME` and `XDG_DATA_HOME` are respected. Unowned files are never overwritten. Reinstallation verifies file hashes; uninstall first after editing them. Uninstall retains edited files, the WezTerm package and APT source, and the independently installed Bash integration.
+
+Running this over SSH on a headless server does not create a graphical terminal on the client: install the Ubuntu launcher on the desktop computer where you use the terminal.
 
 ## 3. Install the Windows Terminal shortcuts
 
@@ -140,6 +185,18 @@ Run Windows installer tests on temporary fixtures without modifying your real Te
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify-windows.ps1
 ```
 
+Run isolated Ubuntu installer tests without changing the desktop or installing packages:
+
+```bash
+python3 verify-ubuntu.py
+```
+
+Optional real semantic selection test on a virtual display (requires WezTerm, Xvfb and Openbox; does not use your desktop):
+
+```bash
+python3 verify-ubuntu-gui.py
+```
+
 ## Updating
 
 In your cloned server repository:
@@ -203,7 +260,7 @@ The current version is recorded in `VERSION`. Release ZIPs include both installe
 Check a downloaded ZIP on Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-1.0.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-1.1.0.zip -Algorithm SHA256
 ```
 
 Compare the result with `SHA256SUMS.txt`. On Linux:

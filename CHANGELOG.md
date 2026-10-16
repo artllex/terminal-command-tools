@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-10-16
+
+- Ubuntu desktop configurator with an isolated WezTerm profile, application-menu entry and command-line launcher.
+- Ctrl+Shift+I/O semantic selection, Ctrl+Shift+C to copy and Esc to leave selection mode.
+- Optional native WezTerm installation using its upstream signed APT repository.
+- Per-user file ownership checks, idempotent installation and selective uninstall preserving user edits.
+- Explicit explanation of GNOME Terminal limitations and local desktop versus SSH installation in Polish and English.
+- Isolated installer verification and an optional real WezTerm/Xvfb semantic-selection smoke test.
+
 ## 1.0.0 — 2026-10-16
 
 First packaged release of **Terminal Command Tools**.

@@ -18,6 +18,13 @@ Windows: double-click / uruchom install-windows.cmd
   install-windows.cmd -Mode Check
   install-windows.cmd -Mode Uninstall
 
+Ubuntu desktop / pulpit Ubuntu:
+  bash install-ubuntu.sh --install-wezterm
+  bash install-ubuntu.sh --check
+  bash install-ubuntu.sh --uninstall
+Creates a separate WezTerm launcher; GNOME Terminal remains unchanged.
+Tworzy osobny launcher WezTerm; nie zmienia GNOME Terminal.
+
 Default shortcuts / domyslne skroty:
   Ctrl+Shift+I = previous command / poprzednie polecenie
   Ctrl+Shift+O = previous output / poprzedni wynik

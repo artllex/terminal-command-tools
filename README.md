@@ -4,7 +4,7 @@
 
 **Wydania:** [pobierz najnowszą paczkę ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
 
-Integracja Basha umożliwiająca zaznaczanie poszczególnych poleceń i ich wyników w Windows Terminal, również przez SSH. Instalacja obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych Basha. Zachowuje wygląd promptu.
+Narzędzia do zaznaczania poszczególnych poleceń i ich wyników: integracja Basha, konfigurator skrótów Windows Terminal oraz osobny launcher WezTerm na pulpit Ubuntu. Działają również przez SSH. Instalacja znaczników Basha obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych i zachowuje wygląd promptu.
 
 ## 1. Pobierz na serwer Linux
 
@@ -28,6 +28,51 @@ sudo bash install.sh
 Podaj hasło administratora. Instalator wyświetli lokalizację kopii zapasowej i komunikat `Installed for all users`.
 
 **Zamknij sesję SSH i połącz się ponownie.** Nie trzeba restartować serwera. Stare powłoki i wcześniejsze wyniki nie otrzymują znaczników wstecz.
+
+## Skróty bezpośrednio na pulpicie Ubuntu
+
+Domyślny **Terminal GNOME** nie ma odpowiedników akcji zaznaczania poprzedniego polecenia i wyniku z Windows Terminal. Samo przypisanie klawiszy przez `gsettings` nie doda tej funkcji. Konfigurator Ubuntu tworzy więc osobną aplikację **Terminal Command Tools (WezTerm)**, bez zmieniania domyślnego terminala i jego ustawień.
+
+Na komputerze Ubuntu z pulpitem wykonaj w katalogu paczki:
+
+```bash
+sudo bash install.sh
+bash install-ubuntu.sh --install-wezterm
+```
+
+Pierwsze polecenie instaluje znaczniki Basha. Drugie opcjonalnie doinstalowuje natywny WezTerm z [podpisanego repozytorium APT projektu](https://wezterm.org/install/linux.html#using-the-apt-repo), a następnie tworzy launcher dla bieżącego użytkownika. **Drugiego polecenia nie uruchamiaj przez `sudo`**: konfigurator sam poprosi o nie tylko przy instalowaniu pakietów.
+
+Opcja `--install-wezterm` może dodać pakiety `ca-certificates`, `curl`, `gnupg`, `wezterm`, klucz `/usr/share/keyrings/wezterm-fury.gpg` i źródło `/etc/apt/sources.list.d/wezterm.list`. Jeśli WezTerm jest już dostępny, pakiety i źródła nie są zmieniane. Gdy masz WezTerm zainstalowany inną metodą jako natywne polecenie `wezterm`, wystarczy:
+
+```bash
+bash install-ubuntu.sh
+```
+
+Otwórz **Terminal Command Tools (WezTerm)** z menu aplikacji. Alternatywnie:
+
+```bash
+~/.local/bin/terminal-command-tools
+```
+
+- **Ctrl+Shift+I** zaznacza ostatnie polecenie.
+- **Ctrl+Shift+O** zaznacza ostatni wynik.
+- **Ctrl+Shift+C** kopiuje zaznaczenie i kończy tryb zaznaczania.
+- **Esc** kończy zaznaczanie bez kopiowania.
+
+Użyj próby z `echo` opisanej poniżej. Skróty działają w tej aplikacji, nie w równolegle otwartym GNOME Terminal. Przy SSH znaczniki Basha muszą być włączone również na serwerze docelowym. Zaczekaj na powrót promptu; stare wyniki i aplikacje pełnoekranowe nie są obsługiwane przez te akcje.
+
+Profil WezTerm jest odizolowany: nie importuje ani nie edytuje Twojego `~/.wezterm.lua`, ustawień GNOME ani globalnych skrótów pulpitu. Każde uruchomienie launchera tworzy osobny proces z tym profilem. Wymaga graficznego pulpitu, Pythona 3 i natywnego WezTerm co najmniej `20230320-124340-559cb7b0`; Flatpak nie jest automatycznie obsługiwany.
+
+Kontrola oraz usunięcie launchera:
+
+```bash
+bash install-ubuntu.sh --check
+bash install-ubuntu.sh --uninstall
+```
+
+Konfigurator zapisuje własne pliki: `~/.config/terminal-command-tools/wezterm.lua`, `~/.config/terminal-command-tools/installation.json`, `~/.local/bin/terminal-command-tools` i `~/.local/share/applications/terminal-command-tools.desktop`. Respektuje `XDG_CONFIG_HOME` i `XDG_DATA_HOME`. Nie nadpisuje cudzych plików. Ponowna instalacja sprawdza sumy plików; po ich edycji najpierw odinstaluj. Odinstalowanie zachowuje edytowane pliki oraz WezTerm, jego źródło APT i osobno zainstalowaną integrację Basha.
+
+Sam SSH do serwera bez pulpitu nie otworzy graficznego launchera na komputerze klienta — instalator Ubuntu uruchom na komputerze z pulpitem, na którym używasz terminala.
 
 ## 3. Zainstaluj skróty w Windows Terminal
 
@@ -159,6 +204,18 @@ Testy instalatora Windows na plikach tymczasowych, bez zmieniania Twoich ustawie
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify-windows.ps1
 ```
 
+Testy konfiguratora Ubuntu bez instalowania pakietów i bez zmieniania pulpitu:
+
+```bash
+python3 verify-ubuntu.py
+```
+
+Opcjonalny test rzeczywistych zaznaczeń WezTerm na wirtualnym ekranie (wymaga WezTerm, Xvfb i Openbox; nie używa Twojego pulpitu):
+
+```bash
+python3 verify-ubuntu-gui.py
+```
+
 ## Aktualizacja
 
 W katalogu sklonowanego repozytorium:
@@ -221,7 +278,7 @@ Aktualna wersja znajduje się w pliku `VERSION`. ZIP w Releases zawiera instalat
 Sprawdzenie pobranej paczki na Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-1.0.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-1.1.0.zip -Algorithm SHA256
 ```
 
 Porównaj wynik z `SHA256SUMS.txt`. Na Linux:
