@@ -1,0 +1,49 @@
+{
+  "packages": [
+    {
+      "id": "windows",
+      "format": "zip",
+      "files": {
+        "LICENSE": "LICENSE",
+        "VERSION": "VERSION",
+        "CHANGELOG.md": "CHANGELOG.md",
+        "packages/windows/README.md": "README.md",
+        "packages/windows/README.en.md": "README.en.md",
+        "install-windows.cmd": "install-windows.cmd",
+        "install-windows.ps1": "install-windows.ps1",
+        "verify-windows.ps1": "verify-windows.ps1"
+      }
+    },
+    {
+      "id": "bash",
+      "format": "tar.gz",
+      "files": {
+        "LICENSE": "LICENSE",
+        "VERSION": "VERSION",
+        "CHANGELOG.md": "CHANGELOG.md",
+        "packages/bash/README.md": "README.md",
+        "packages/bash/README.en.md": "README.en.md",
+        "install.sh": "install.sh",
+        "verify.sh": "verify.sh"
+      }
+    },
+    {
+      "id": "ubuntu-desktop",
+      "format": "tar.gz",
+      "files": {
+        "LICENSE": "LICENSE",
+        "VERSION": "VERSION",
+        "CHANGELOG.md": "CHANGELOG.md",
+        "packages/ubuntu-desktop/README.md": "README.md",
+        "packages/ubuntu-desktop/README.en.md": "README.en.md",
+        "install.sh": "install.sh",
+        "verify.sh": "verify.sh",
+        "install-ubuntu.sh": "install-ubuntu.sh",
+        "ubuntu/configure.py": "ubuntu/configure.py",
+        "ubuntu/wezterm.lua": "ubuntu/wezterm.lua",
+        "verify-ubuntu.py": "verify-ubuntu.py",
+        "verify-ubuntu-gui.py": "verify-ubuntu-gui.py"
+      }
+    }
+  ]
+}

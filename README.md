@@ -2,9 +2,21 @@
 
 [Polski](README.md) | [English](README.en.md) · Licencja: [MIT](LICENSE)
 
-**Wydania:** [pobierz najnowszą paczkę ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
+**Wydania:** [najnowsze wydanie — trzy paczki](https://github.com/Artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
 
 Narzędzia do zaznaczania poszczególnych poleceń i ich wyników: integracja Basha, konfigurator skrótów Windows Terminal oraz osobny launcher WezTerm na pulpit Ubuntu. Działają również przez SSH. Instalacja znaczników Basha obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych i zachowuje wygląd promptu.
+
+## Wybierz paczkę do pobrania — v1.2.0
+
+| Paczka | Pobierz | Gdzie użyć |
+| --- | --- | --- |
+| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-windows-1.2.0.zip) | Na każdym komputerze Windows: instalator skrótów Terminala. |
+| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz) | Na serwerze Linux: integracja Basha bez terminala graficznego. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-ubuntu-desktop-1.2.0.tar.gz) | Na komputerze z pulpitem Ubuntu: launcher WezTerm oraz Bash. |
+
+**Windows → SSH → Ubuntu:** paczka Windows na komputer, paczka Bash na serwer. **Pulpit Ubuntu:** wystarczy Ubuntu Desktop na tym komputerze. Archiwa tar.gz rozpakuj przez `tar -xzf nazwa-paczki.tar.gz` i wejdź do utworzonego katalogu. ZIP na Windows rozpakuj przez „Wyodrębnij wszystkie”.
+
+[Pobierz SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/SHA256SUMS.txt) — zawiera sumy wszystkich trzech paczek. Weryfikacja Linux z `--ignore-missing` sprawdza tylko pobrane archiwa.
 
 ## 1. Pobierz na serwer Linux
 
@@ -15,7 +27,7 @@ cd terminal-command-tools
 
 Repozytorium jest prywatne: potrzebujesz dostępu do niego i uwierzytelnienia GitHub. Przy HTTPS użyj menedżera poświadczeń lub tokena, nie hasła konta GitHub. Nie umieszczaj tokena w adresie polecenia.
 
-Alternatywnie pobierz `terminal-command-tools-<wersja>.zip` z [Releases](https://github.com/Artllex/terminal-command-tools/releases/latest) na zalogowanym koncie GitHub, rozpakuj archiwum i prześlij pliki na serwer. Wydanie zawiera też `SHA256SUMS.txt` do sprawdzenia pobranego pliku. Instalator nie wymaga Gita: wystarczy `install.sh`. Do testów dołącz `verify.sh` w tym samym katalogu.
+Alternatywnie pobierz paczkę **Bash** z tabeli powyżej i prześlij ją na serwer. Rozpakuj ją poleceniem `tar -xzf terminal-command-tools-bash-1.2.0.tar.gz`, a następnie przejdź do `terminal-command-tools-bash-1.2.0`. Paczka zawiera instalator, test i własne instrukcje PL/ENG. Instalator nie wymaga Gita. Dla pulpitu Ubuntu wybierz paczkę Ubuntu Desktop, która zawiera już integrację Basha.
 
 ## 2. Zainstaluj
 
@@ -76,7 +88,7 @@ Sam SSH do serwera bez pulpitu nie otworzy graficznego launchera na komputerze k
 
 ## 3. Zainstaluj skróty w Windows Terminal
 
-Pobierz repozytorium lub ZIP również na komputer Windows. W rozpakowanym katalogu uruchom dwuklikiem **`install-windows.cmd`**, albo wykonaj w PowerShell:
+Pobierz paczkę **Windows ZIP** lub sklonuj repozytorium również na komputer Windows. W rozpakowanym katalogu uruchom dwuklikiem **`install-windows.cmd`**, albo wykonaj w PowerShell:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1
@@ -225,7 +237,7 @@ git pull --ff-only
 sudo bash install.sh
 ```
 
-Przy użyciu ZIP zastąp pliki nową wersją i ponownie uruchom instalator. Instalacja nie powiela zarządzanych wpisów. Następnie połącz się ponownie przez SSH.
+Przy użyciu paczki zastąp pliki nową wersją i ponownie uruchom instalator. Instalacja nie powiela zarządzanych wpisów. Następnie połącz się ponownie przez SSH.
 
 Na Windows ponowne uruchomienie instalatora sprawdza konfigurację bez powielania wpisów. Przed zmianą klawiszy lub naprawą edytowanych zarządzanych wpisów odinstaluj integrację, a następnie zainstaluj ją z wybranymi parametrami.
 
@@ -273,18 +285,18 @@ Mechanizm korzysta ze [znaczników OSC 133 opisanych przez Microsoft](https://le
 
 ## Paczki i wydania
 
-Aktualna wersja znajduje się w pliku `VERSION`. ZIP w Releases zawiera instalatory Linux/Windows, testy, obie instrukcje i licencję. Repozytorium pozostaje prywatne: wydania i ich pliki wymagają dostępu do niego.
+Aktualna wersja znajduje się w pliku `VERSION`. Jedno wydanie ma trzy paczki opisane w tabeli pobierania. Każda zawiera odpowiednie instalatory i testy, własne instrukcje PL/ENG, licencję, wersję oraz historię zmian. Ubuntu Desktop zawiera też pliki paczki Bash. Repozytorium pozostaje prywatne: wydania i ich pliki wymagają dostępu do niego.
 
 Sprawdzenie pobranej paczki na Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-1.1.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-windows-1.2.0.zip -Algorithm SHA256
 ```
 
 Porównaj wynik z `SHA256SUMS.txt`. Na Linux:
 
 ```bash
-sha256sum -c SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
 Odtworzenie paczki z zatwierdzonej wersji źródeł przez maintenera:
@@ -293,7 +305,13 @@ Odtworzenie paczki z zatwierdzonej wersji źródeł przez maintenera:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1
 ```
 
-Pliki powstaną w `dist/`. Skrypt pakuje zatwierdzony `HEAD`; odmawia budowania przy zmianach w śledzonych plikach. Wydanie GitHub wskazuje tag `v<wersja>` tego samego commita.
+Trzy archiwa oraz `SHA256SUMS.txt` powstaną w `dist/`. Skrypt używa zatwierdzonego manifestu `release-packages.json` i źródeł z `HEAD`; odmawia budowania przy zmianach w śledzonych plikach. Wymaga Gita obsługującego `git archive --mtime`. Nie nadpisuje indeksu użytkownika. Wydanie GitHub wskazuje tag `v<wersja>` tego samego commita. Archiwa `Source code` dodawane przez GitHub są pełnym repozytorium, nie czwartą paczką instalacyjną.
+
+Kontrola zawartości, zgodności z zatwierdzonymi źródłami i wszystkich trzech sum (wymaga Pythona 3 i Gita; uruchom w repozytorium po zbudowaniu paczek):
+
+```powershell
+python verify-release.py
+```
 
 Wcześniejsza nazwa projektu to `bash-terminal-integration`. Techniczne nazwy `terminal-command-marks` w istniejących instalacjach, kopiach i plikach stanu pozostają zgodne, aby nadal działało ich sprawdzanie i odinstalowanie.
 

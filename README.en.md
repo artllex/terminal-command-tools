@@ -2,9 +2,21 @@
 
 [English](README.en.md) | [Polski](README.md) · License: [MIT](LICENSE)
 
-**Releases:** [download the latest ZIP](https://github.com/Artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
+**Releases:** [latest release — three packages](https://github.com/Artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
 
 Select individual commands and their output in Windows Terminal or the dedicated Ubuntu/WezTerm launcher, including inside SSH sessions. Install system-wide Bash integration on the machine running the shell, and configure the appropriate terminal client with the Windows or Ubuntu desktop installer.
+
+## Choose your download — v1.2.0
+
+| Package | Download | Where to use it |
+| --- | --- | --- |
+| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-windows-1.2.0.zip) | Each Windows computer: Terminal shortcut installer. |
+| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz) | Linux server: Bash integration without a graphical terminal. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-ubuntu-desktop-1.2.0.tar.gz) | Ubuntu desktop computer: WezTerm launcher plus Bash integration. |
+
+**Windows → SSH → Ubuntu:** Windows package on the computer, Bash package on the server. **Ubuntu desktop:** only Ubuntu Desktop is needed on that computer. Extract tar.gz archives with `tar -xzf package-name.tar.gz` and enter the created directory. On Windows, use “Extract All” for the ZIP.
+
+[Download SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/SHA256SUMS.txt) — checksums for all three packages. On Linux, `--ignore-missing` checks only archives you downloaded.
 
 ## 1. Download on the Linux server
 
@@ -15,7 +27,7 @@ cd terminal-command-tools
 
 This repository is private. Cloning requires repository access and GitHub authentication. For Git over HTTPS, use a credential manager or token rather than your GitHub account password. Do not put a token into a command URL.
 
-Alternatively, download `terminal-command-tools-<version>.zip` from [Releases](https://github.com/Artllex/terminal-command-tools/releases/latest) while signed in, extract it and transfer the files to the server. The release includes `SHA256SUMS.txt` for download verification. Installation itself does not require Git: `install.sh` is sufficient. Include `verify.sh` in the same directory for tests.
+Alternatively, download the **Bash** package from the table above and transfer it to the server. Extract it with `tar -xzf terminal-command-tools-bash-1.2.0.tar.gz` and enter `terminal-command-tools-bash-1.2.0`. It includes the installer, tests and focused English/Polish instructions. Installation does not require Git. For an Ubuntu desktop, choose Ubuntu Desktop instead; it already includes Bash integration.
 
 ## 2. Install Bash integration on the server
 
@@ -76,7 +88,7 @@ Running this over SSH on a headless server does not create a graphical terminal 
 
 ## 3. Install the Windows Terminal shortcuts
 
-Download or clone the repository on each Windows computer as well. Double-click **`install-windows.cmd`** in the extracted directory, or run this from PowerShell in that directory:
+Download the **Windows ZIP** package, or clone the repository, on each Windows computer as well. Double-click **`install-windows.cmd`** in the extracted directory, or run this from PowerShell in that directory:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1
@@ -206,7 +218,7 @@ git pull --ff-only
 sudo bash install.sh
 ```
 
-For a ZIP installation, replace the files with the newer version and rerun the installer. Reconnect SSH afterwards. Reinstalling does not duplicate managed hooks.
+For a downloaded package, replace the files with the newer version and rerun the installer. Reconnect SSH afterwards. Reinstalling does not duplicate managed hooks.
 
 On Windows, rerunning the installer checks the current installation without duplicating entries. To change keys or repair modified managed settings, uninstall first and then install with the desired parameters.
 
@@ -255,18 +267,18 @@ Look for `__tcm_prompt` in the hooks and `133` markers in the prompts. Do not re
 
 ## Packages and releases
 
-The current version is recorded in `VERSION`. Release ZIPs include both installers, tests, English and Polish instructions, and the license. This repository remains private: releases and downloads require repository access.
+The current version is recorded in `VERSION`. Each release has the three packages in the download table. Each contains only its relevant installers and tests, focused English/Polish instructions, license, version and changelog. Ubuntu Desktop also contains the Bash integration. This repository remains private: releases and downloads require repository access.
 
 Check a downloaded ZIP on Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-1.1.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-windows-1.2.0.zip -Algorithm SHA256
 ```
 
 Compare the result with `SHA256SUMS.txt`. On Linux:
 
 ```bash
-sha256sum -c SHA256SUMS.txt
+sha256sum --ignore-missing -c SHA256SUMS.txt
 ```
 
 Maintainers can build the package from committed sources:
@@ -275,7 +287,13 @@ Maintainers can build the package from committed sources:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build-release.ps1
 ```
 
-Files are written to `dist/`. The script archives committed `HEAD` and refuses to build with changes in tracked files. A GitHub release points to tag `v<version>` at the same commit.
+The three archives and `SHA256SUMS.txt` are written to `dist/`. The builder uses the committed `release-packages.json` manifest and sources from `HEAD`, and refuses to build with changes in tracked files. Git with `git archive --mtime` support is required. The user index is not replaced. A GitHub release points to tag `v<version>` at the same commit. GitHub-generated `Source code` archives contain the complete repository; they are not a fourth installer package.
+
+Verify exact contents, committed source bytes and all three checksums (requires Python 3 and Git; run from the repository after building):
+
+```powershell
+python verify-release.py
+```
 
 The former project name was `bash-terminal-integration`. Existing `terminal-command-marks` installation paths, backups and ownership ledgers remain compatible so checking and uninstallation continue to work.
 

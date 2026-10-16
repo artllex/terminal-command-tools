@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-10-17
+
+- One versioned GitHub release with three focused packages: Windows ZIP, Bash tar.gz and Ubuntu Desktop tar.gz.
+- Each package contains its own Polish/English quick-start instructions, MIT license, version and changelog.
+- Ubuntu Desktop includes Bash integration; Windows and Bash packages exclude unrelated platform installers.
+- Committed package manifest, reproducible archives, a combined SHA256SUMS.txt and release-content verification.
+- Updated bilingual download links and guidance for Windows-to-Linux SSH setups.
+
 ## 1.1.0 — 2026-10-16
 
 - Ubuntu desktop configurator with an isolated WezTerm profile, application-menu entry and command-line launcher.
