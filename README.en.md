@@ -1,0 +1,203 @@
+# Bash Terminal Integration
+
+[English](README.en.md) | [Polski](README.md) · License: [MIT](LICENSE)
+
+Select individual commands and their output in Windows Terminal, including inside SSH sessions. The Linux installer adds system-wide Bash shell integration; the Windows installer adds the keyboard shortcuts. Both parts are needed for remote Bash sessions.
+
+## 1. Download on the Linux server
+
+```bash
+git clone https://github.com/Artllex/bash-terminal-integration.git
+cd bash-terminal-integration
+```
+
+This repository is private. Cloning requires repository access and GitHub authentication. For Git over HTTPS, use a credential manager or token rather than your GitHub account password. Do not put a token into a command URL.
+
+Alternatively, download **Code → Download ZIP** from GitHub while signed in, extract it and transfer the files to the server. Installation itself does not require Git: `install.sh` is sufficient. Include `verify.sh` in the same directory for tests.
+
+## 2. Install Bash integration on the server
+
+```bash
+sudo bash install.sh
+```
+
+Enter the server administrator password when prompted. The installer prints a backup directory and `Installed for all users`.
+
+**Disconnect and reconnect SSH** to activate the integration. No server restart is required. Existing shells and output printed before activation do not receive markers retroactively.
+
+The integration covers all users whose interactive Bash sessions read the normal system startup files. Their prompt text and colours are preserved.
+
+## 3. Install the Windows Terminal shortcuts
+
+Download or clone the repository on each Windows computer as well. Double-click **`install-windows.cmd`** in the extracted directory, or run this from PowerShell in that directory:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+The installer configures Windows Terminal for the **current Windows user**, without administrator privileges. Run it once per computer and Windows account. It does not install Windows Terminal itself.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+Shift+I | Select previous command |
+| Ctrl+Shift+O | Select previous output |
+
+It also enables `autoMarkPrompts` and `showMarksOnScrollbar` in the default profile settings. Existing equivalent shortcuts are reused. If everything is already configured, the file is not rewritten.
+
+An explicit conflicting assignment causes installation to stop for that settings file without overwriting it. Choose alternative keys:
+
+```powershell
+.\install-windows.cmd -CommandKey ctrl+alt+i -OutputKey ctrl+alt+o
+```
+
+Built-in Terminal assignments on the chosen keys are overridden by the new user bindings. Other shortcuts remain unchanged. For custom keys, pass the same key parameters when checking or reinstalling.
+
+### Stable, Preview, unpackaged and portable installations
+
+Automatic detection covers the Store Stable version, Preview and the standard unpackaged location. If more than one settings file is found, choose a channel:
+
+```powershell
+.\install-windows.cmd -Channel Stable
+.\install-windows.cmd -Channel Preview
+.\install-windows.cmd -Channel Unpackaged
+```
+
+`-Channel All` processes all detected configurations sequentially. It is not a single transaction: failure in a later configuration does not roll back earlier ones.
+
+For a portable installation or a custom location, provide its settings file explicitly:
+
+```powershell
+.\install-windows.cmd -SettingsPath "D:\Terminal\settings\settings.json"
+```
+
+If no settings file exists yet, start Windows Terminal and open its settings first. The installer does not create a Terminal installation or guess portable paths.
+
+### Backups, checking and uninstalling
+
+Before changing a settings file, the installer creates a byte-for-byte backup beside it: `settings.json.terminal-command-marks.<identifier>.bak`. Keep the ownership ledger `settings.json.terminal-command-marks.state.json` for selective uninstallation.
+
+```powershell
+.\install-windows.cmd -Mode Check
+.\install-windows.cmd -Mode Uninstall
+```
+
+Repeat `-Channel` or `-SettingsPath` when targeting a specific installation. `Check` only reads settings. Uninstallation removes unchanged entries owned by the installer and restores prior option values. Pre-existing shortcuts and later user changes are retained. Edited managed entries are left in place with a warning.
+
+JSON comments and trailing commas are accepted. When settings change, the file is reserialized as JSON: formatting and comments remain in the backup, but are not preserved in the rewritten file. Close the settings editor before installing. Terminal normally reloads settings automatically; open a new window if necessary.
+
+The launcher uses Windows PowerShell 5.1. The script also runs in PowerShell 7. `ExecutionPolicy Bypass` applies only to that process and does not change the system execution policy. Organization policies may still block scripts.
+
+The Windows installer adds Terminal actions and **does not edit the local PowerShell profile**. Remote Bash still needs step 2. Local PowerShell, CMD and other shells need their own shell integration markers.
+
+### Optional manual setup
+
+In Windows Terminal, open **Settings → Actions** and assign the two actions above. Labels can vary by Terminal version.
+
+In `settings.json`, merge these properties into the existing `profiles.defaults` object:
+
+```json
+"autoMarkPrompts": true,
+"showMarksOnScrollbar": true
+```
+
+The underlying actions are `selectCommand` and `selectOutput`, each with `direction` set to `prev`. Modern Terminal versions store action definitions in `actions` and refer to their IDs in `keybindings`; older layouts can keep `keys` on action entries. The Windows installer handles both layouts.
+
+## 4. Verify the shortcuts
+
+Connect to the server from Windows Terminal. Run these as two separate commands:
+
+```bash
+echo FIRST
+```
+
+```bash
+echo SECOND
+```
+
+Wait for the prompt after the second command. **Ctrl+Shift+O** should select `SECOND`; **Ctrl+Shift+I** should select `echo SECOND`. Copy the selection with your configured copy shortcut, usually Ctrl+Shift+C.
+
+## Linux installation checks and tests
+
+Check installed files and syntax:
+
+```bash
+bash install.sh --check
+```
+
+Run isolated Bash tests without installing or using sudo:
+
+```bash
+bash verify.sh
+```
+
+Tests cover custom prompts, scalar and array `PROMPT_COMMAND`, repeated loading, noninteractive shells and guards. The array test requires Bash 5.1+. These tests do not replace the Windows Terminal keyboard check above.
+
+Run Windows installer tests on temporary fixtures without modifying your real Terminal settings:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify-windows.ps1
+```
+
+## Updating
+
+In your cloned server repository:
+
+```bash
+git pull --ff-only
+sudo bash install.sh
+```
+
+For a ZIP installation, replace the files with the newer version and rerun the installer. Reconnect SSH afterwards. Reinstalling does not duplicate managed hooks.
+
+On Windows, rerunning the installer checks the current installation without duplicating entries. To change keys or repair modified managed settings, uninstall first and then install with the desired parameters.
+
+## Uninstall Bash integration
+
+```bash
+sudo bash install.sh --uninstall
+```
+
+Close existing shells and reconnect. Uninstallation removes the managed hook and integration file, rather than restoring an entire old system bashrc over subsequent administrator changes. Any separate per-user integration previously installed in `~/.bashrc` remains independent.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| The whole SSH session is selected | Reconnect, run a new command, check `bash install.sh --check` and Terminal actions. |
+| Only some users have integration | Confirm they use Bash with `printf '%s\n' "$BASH_VERSION"`. Their startup files may skip the system bashrc or overwrite `PROMPT_COMMAND`. |
+| A custom prompt theme disables integration | Preserve its hooks and add `__tcm_prompt` after them if it replaces `PROMPT_COMMAND` after system initialization. |
+| No markers are emitted | Check `printf '%s\n' "$TERM"`: an empty value or `dumb` disables integration. |
+| Old output is still selected incorrectly | Markers apply to new commands after activation, not to existing scrollback. |
+| Windows reports a shortcut conflict | Choose `-CommandKey` and/or `-OutputKey`; explicit conflicting assignments are never silently removed. |
+| Windows cannot find settings | Start Terminal first, select `-Channel`, or supply the portable file through `-SettingsPath`. |
+| It still works after uninstall | Close old shells and check for a separate per-user integration in `~/.bashrc`. |
+
+Inspect the current Bash session:
+
+```bash
+declare -p PROMPT_COMMAND PS0 PS1
+```
+
+Look for `__tcm_prompt` in the hooks and `133` markers in the prompts. Do not replace the whole `PROMPT_COMMAND` if a theme or another tool already uses it.
+
+## Requirements and changes
+
+- Linux with Bash **4.4+**, `/etc/profile.d`, and `/etc/bash.bashrc` or `/etc/bashrc`.
+- Existing array-based `PROMPT_COMMAND` requires Bash **5.1+**.
+- Windows Terminal with shell integration support; stable markers are available from version **1.21**.
+- Windows installer: Windows PowerShell **5.1** or PowerShell **7**, for the current account.
+- Linux installation and removal require administrator privileges.
+- Linux changes: `/etc/profile.d/terminal-command-marks.sh` and one managed line in each detected system bashrc. Backups are stored under `/var/backups/terminal-command-marks.*`.
+- User startup files and SSH configuration are not edited.
+- Only interactive Bash sessions loading system startup files are covered. Other shells or invocations bypassing those files need separate integration.
+- The continuation prompt (`PS2`) is blank so multiline commands can be selected without extra prompt text.
+- Command exit codes are not reported for marker colouring.
+- Setting `TERMINAL_COMMAND_MARKS_DISABLE=1` before starting a new Bash skips integration. It does not strip markers from a prompt inherited from an already integrated shell.
+
+## License and references
+
+Released under the [MIT License](LICENSE), copyright 2026 Artllex.
+
+- [Microsoft: shell integration and OSC 133](https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration)
+- [Microsoft: Terminal actions and keybindings](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions)
+- [Microsoft: Terminal settings locations](https://learn.microsoft.com/en-us/windows/terminal/faq)

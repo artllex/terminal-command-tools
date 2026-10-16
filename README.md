@@ -1,5 +1,7 @@
 # Bash Terminal Integration
 
+[Polski](README.md) | [English](README.en.md) · Licencja: [MIT](LICENSE)
+
 Integracja Basha umożliwiająca zaznaczanie poszczególnych poleceń i ich wyników w Windows Terminal, również przez SSH. Instalacja obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych Basha. Zachowuje wygląd promptu.
 
 ## 1. Pobierz na serwer Linux
@@ -25,7 +27,66 @@ Podaj hasło administratora. Instalator wyświetli lokalizację kopii zapasowej 
 
 **Zamknij sesję SSH i połącz się ponownie.** Nie trzeba restartować serwera. Stare powłoki i wcześniejsze wyniki nie otrzymują znaczników wstecz.
 
-## 3. Ustaw skróty w Windows Terminal
+## 3. Zainstaluj skróty w Windows Terminal
+
+Pobierz repozytorium lub ZIP również na komputer Windows. W rozpakowanym katalogu uruchom dwuklikiem **`install-windows.cmd`**, albo wykonaj w PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install-windows.ps1
+```
+
+Instalator konfiguruje Windows Terminal dla **bieżącego użytkownika Windows**, bez administratora. Nie instaluje samego Terminala. Uruchom go raz na każdym komputerze i koncie Windows, na którym potrzebujesz skrótów.
+
+Dodaje:
+
+- **Ctrl+Shift+I** — poprzednie polecenie.
+- **Ctrl+Shift+O** — poprzedni wynik.
+- `autoMarkPrompts` i `showMarksOnScrollbar` w ustawieniach domyślnych profili.
+
+Jeśli takie skróty i opcje już istnieją, nie zapisuje pliku ponownie. Inne jawnie przypisane akcje na tych klawiszach powodują zatrzymanie instalacji dla danego pliku; wybierz wtedy inne skróty:
+
+```powershell
+.\install-windows.cmd -CommandKey ctrl+alt+i -OutputKey ctrl+alt+o
+```
+
+Wbudowane przypisania Terminala na wybranych klawiszach są zastępowane przez nowe przypisania użytkownika. Pozostałe skróty są zachowane. Dla niestandardowych klawiszy podawaj te same parametry również przy `-Mode Check` i ponownej instalacji.
+
+### Różne instalacje Terminala
+
+Automatyczne wykrywanie obsługuje Stable ze sklepu, Preview i zwykłą instalację bez pakietu. Przy kilku znalezionych plikach wybierz kanał:
+
+```powershell
+.\install-windows.cmd -Channel Stable
+.\install-windows.cmd -Channel Preview
+.\install-windows.cmd -Channel Unpackaged
+```
+
+Opcja `-Channel All` przetwarza wszystkie znalezione konfiguracje kolejno. Nie jest jedną transakcją: błąd w późniejszej konfiguracji nie cofa wcześniejszych. Dla wersji przenośnej lub własnej lokalizacji podaj plik:
+
+```powershell
+.\install-windows.cmd -SettingsPath "D:\Terminal\settings\settings.json"
+```
+
+Jeśli plik jeszcze nie istnieje, uruchom Windows Terminal i otwórz jego ustawienia. Instalator nie tworzy nowej instalacji Terminala ani nie zgaduje lokalizacji wersji portable.
+
+### Kopie, kontrola i cofnięcie zmian
+
+Przed zapisem instalator tworzy kopię obok `settings.json` jako `settings.json.terminal-command-marks.<identyfikator>.bak`. Osobny plik `settings.json.terminal-command-marks.state.json` przechowuje informację, które wpisy dodał — zachowaj go do odinstalowania.
+
+```powershell
+.\install-windows.cmd -Mode Check
+.\install-windows.cmd -Mode Uninstall
+```
+
+Przy użyciu `-Channel` lub `-SettingsPath` wskaż ten sam cel również do kontroli i odinstalowania. `Check` tylko odczytuje konfigurację. Odinstalowanie usuwa niezmienione wpisy dodane przez instalator i przywraca poprzednie wartości opcji, pozostawiając wcześniejsze skróty oraz późniejsze zmiany użytkownika. Edytowane wpisy pozostają z ostrzeżeniem.
+
+Pliki JSON z komentarzami i końcowymi przecinkami są obsługiwane. Przy zmianie plik jest zapisywany ponownie jako JSON: formatowanie i komentarze nie są zachowywane, lecz pozostają w kopii `.bak`. Zamknij edytor ustawień przed instalacją. Terminal powinien automatycznie wczytać zmiany; w razie potrzeby otwórz nowe okno.
+
+`ExecutionPolicy Bypass` dotyczy tylko uruchomionego procesu i nie zmienia polityki systemowej. Skrypt wymaga Windows PowerShell 5.1 lub PowerShell 7. Polityki organizacji mogą blokować lokalne skrypty.
+
+Instalator Windows dodaje akcje Terminala; **nie modyfikuje profilu lokalnego PowerShella**. Przy SSH nadal potrzebna jest integracja Basha na serwerze z kroku 2. Lokalne CMD, PowerShell i inne powłoki wymagają własnych znaczników granic poleceń.
+
+### Konfiguracja ręczna (opcjonalna)
 
 Na komputerze Windows otwórz **Ustawienia → Akcje** i przypisz:
 
@@ -90,6 +151,12 @@ bash verify.sh
 
 Testy sprawdzają własny prompt, zwykły i tablicowy `PROMPT_COMMAND`, ponowne wczytanie oraz pomijanie powłok nieinteraktywnych. Wariant tablicowy wymaga Basha 5.1 lub nowszego. Test nie zastępuje próby skrótów w Windows Terminal.
 
+Testy instalatora Windows na plikach tymczasowych, bez zmieniania Twoich ustawień Terminala:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify-windows.ps1
+```
+
 ## Aktualizacja
 
 W katalogu sklonowanego repozytorium:
@@ -100,6 +167,8 @@ sudo bash install.sh
 ```
 
 Przy użyciu ZIP zastąp pliki nową wersją i ponownie uruchom instalator. Instalacja nie powiela zarządzanych wpisów. Następnie połącz się ponownie przez SSH.
+
+Na Windows ponowne uruchomienie instalatora sprawdza konfigurację bez powielania wpisów. Przed zmianą klawiszy lub naprawą edytowanych zarządzanych wpisów odinstaluj integrację, a następnie zainstaluj ją z wybranymi parametrami.
 
 ## Odinstalowanie
 
@@ -142,3 +211,7 @@ W hookach powinna występować funkcja `__tcm_prompt`, a w promptach znaczniki `
 - Ustawienie `TERMINAL_COMMAND_MARKS_DISABLE=1` przed uruchomieniem nowego Basha pomija integrację. Nie usuwa znaczników z odziedziczonego promptu już zintegrowanej powłoki.
 
 Mechanizm korzysta ze [znaczników OSC 133 opisanych przez Microsoft](https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration).
+
+## Licencja
+
+[MIT](LICENSE), copyright 2026 Artllex. Pełna instrukcja angielska: [README.en.md](README.en.md).

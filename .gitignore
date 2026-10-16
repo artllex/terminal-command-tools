@@ -1,0 +1,3 @@
+*.terminal-command-marks.*.bak
+*.terminal-command-marks.state.json
+*.tmp
