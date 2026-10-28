@@ -46,6 +46,15 @@ Requires Windows PowerShell 5.1 or PowerShell 7 and Windows Terminal 1.21+. Modi
 
 The Linux server needs the separate [Bash package](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz). Install it there and reconnect SSH. The Windows installer does not add markers to the local PowerShell profile.
 
-Run `echo FIRST` and then `echo SECOND` as separate commands on the server. Once the prompt returns, Ctrl+Shift+O should select `SECOND`; Ctrl+Shift+I should select `echo SECOND`.
+Use a dedicated Terminal profile that directly starts `ssh user@server`. With the current repository source (not yet in the v1.2.0 package), apply the fix by specifying the existing profile name or GUID:
+
+```powershell
+.\install-windows.cmd -BashProfile "cloud"
+.\install-windows.cmd -Mode Check -BashProfile "cloud"
+```
+
+This sets `autoMarkPrompts=false` only in that profile, preventing the Enter heuristic from classifying the echoed SSH command as output before Bash's own marker. Other profiles retain their settings. Existing installations can be updated without uninstalling. `Check` remembers managed profiles; `Uninstall` restores earlier values while preserving later user edits. Starting SSH inside a regular PowerShell profile still uses that regular profile's settings.
+
+Open a new tab with this profile and run `printf 'FIRST LINE\nSECOND LINE\n'`. After the prompt returns, **Esc → Ctrl+Shift+O** should select both output lines; **Esc → Ctrl+Shift+I** should select only the command. Existing text markers are not repaired retroactively.
 
 [Full English guide](https://github.com/Artllex/terminal-command-tools/blob/v1.2.0/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.0)

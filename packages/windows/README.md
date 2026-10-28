@@ -46,6 +46,15 @@ Wymagania: Windows PowerShell 5.1 lub PowerShell 7, Windows Terminal 1.21+. Inst
 
 Na serwerze Linux potrzebujesz osobnej [paczki Bash](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz). Zainstaluj ją tam, a potem połącz się ponownie przez SSH. Instalator Windows nie dodaje znaczników do lokalnego PowerShella.
 
-Połącz się z serwerem i wykonaj osobno `echo PIERWSZY`, potem `echo DRUGI`. Po powrocie promptu Ctrl+Shift+O powinno zaznaczyć `DRUGI`, a Ctrl+Shift+I — `echo DRUGI`.
+Używaj osobnego profilu Terminala, który bezpośrednio uruchamia `ssh użytkownik@serwer`. W bieżącym kodzie repozytorium (jeszcze nie w paczce v1.2.0) zastosuj poprawkę, podając nazwę lub GUID istniejącego profilu:
+
+```powershell
+.\install-windows.cmd -BashProfile "cloud"
+.\install-windows.cmd -Mode Check -BashProfile "cloud"
+```
+
+Ustawia to `autoMarkPrompts=false` wyłącznie w tym profilu. Dzięki temu heurystyka Enter nie oznacza echa polecenia SSH jako wyniku przed znacznikiem Basha. Pozostałe profile zachowują ustawienia. Można zaktualizować istniejącą instalację bez odinstalowania. `Check` pamięta zarządzane profile; `Uninstall` przywraca wcześniejsze wartości, zachowując późniejsze edycje. Nie uruchamiaj SSH wewnątrz zwykłego profilu PowerShell, jeśli chcesz korzystać z ustawień dedykowanego profilu.
+
+Otwórz nową kartę tego profilu i wykonaj `printf 'PIERWSZA LINIA\nDRUGA LINIA\n'`. Po powrocie promptu **Esc → Ctrl+Shift+O** powinno zaznaczyć obie linie wyniku, a **Esc → Ctrl+Shift+I** — samo polecenie. Stare oznaczenia tekstu nie są poprawiane wstecznie.
 
 [Pełna instrukcja PL](https://github.com/Artllex/terminal-command-tools/blob/v1.2.0/README.md) · [Wydanie i SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.0)

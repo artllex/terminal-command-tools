@@ -9,7 +9,8 @@ param(
     [string]$SettingsPath,
     [ValidateSet('Auto', 'Stable', 'Preview', 'Unpackaged', 'All')][string]$Channel = 'Auto',
     [string]$CommandKey = 'ctrl+shift+i',
-    [string]$OutputKey = 'ctrl+shift+o'
+    [string]$OutputKey = 'ctrl+shift+o',
+    [string[]]$BashProfile = @()
 )
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
@@ -127,6 +128,15 @@ function Write-Settings([string]$Path, [string]$Original, $Settings) {
     } finally { if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary } }
     Write-Host "Backup: $backup"
 }
+function Find-Profile($Settings, [string]$Identity) {
+    if ([string]::IsNullOrWhiteSpace($Identity)) { throw 'Bash profile name or GUID must not be empty.' }
+    $profiles = Get-Property (Get-Property $Settings 'profiles') 'list'
+    $found = @($profiles | Where-Object {
+        (Get-Property $_ 'guid') -eq $Identity -or (Get-Property $_ 'name') -eq $Identity
+    })
+    if ($found.Count -ne 1) { throw "Profile '$Identity' must match exactly one existing profile name or GUID." }
+    return $found[0]
+}
 function Invoke-Settings([string]$Path) {
     $Path = (Resolve-Path -LiteralPath $Path).ProviderPath
     $statePath = "$Path.terminal-command-marks.state.json"
@@ -137,8 +147,10 @@ function Invoke-Settings([string]$Path) {
         if ($null -ne $property -and $property.Value -isnot [array]) { throw "Settings $collection must be an array." }
     }
     $state = $null
+    $previousStateText = $null
     if (Test-Path -LiteralPath $statePath) {
-        $state = ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($statePath))
+        $previousStateText = [IO.File]::ReadAllText($statePath)
+        $state = ConvertFrom-Json -InputObject $previousStateText
         if ((Get-Property $state 'version') -ne 1) { throw "Unknown installer state: $statePath" }
     }
     if ($Mode -eq 'Uninstall') {
@@ -157,6 +169,15 @@ function Invoke-Settings([string]$Path) {
                 if ($flag.existed) { Set-Property $defaults $flag.name $flag.previous }
                 else { $defaults.PSObject.Properties.Remove($flag.name) }
             } else { Write-Warning "Changed setting left unchanged: $($flag.name)" }
+        }
+        foreach ($flag in @(Get-Property $state 'profileFlags')) {
+            if ($null -eq $flag) { continue }
+            try { $profile = Find-Profile $settings $flag.identity }
+            catch { Write-Warning "Missing or ambiguous profile left unchanged: $($flag.identity)"; continue }
+            if ((Get-Property $profile 'autoMarkPrompts') -ceq $false) {
+                if ($flag.existed) { Set-Property $profile 'autoMarkPrompts' $flag.previous }
+                else { $profile.PSObject.Properties.Remove('autoMarkPrompts') }
+            } else { Write-Warning "Changed profile setting left unchanged: $($flag.identity)" }
         }
         foreach ($collection in $state.createdCollections) {
             if (@(Get-Property $settings $collection).Count -eq 0) { $settings.PSObject.Properties.Remove($collection) }
@@ -208,14 +229,45 @@ function Invoke-Settings([string]$Path) {
         $flags += [pscustomobject]@{ name = $name; existed = $null -ne $defaults.PSObject.Properties[$name]; previous = (Get-Property $defaults $name) }
         Set-Property $defaults $name $true
     }
-    if ($Mode -eq 'Check' -or $null -ne $state -or ($entries.Count -eq 0 -and $flags.Count -eq 0)) {
+    $profileFlags = @(@(Get-Property $state 'profileFlags') | Where-Object { $null -ne $_ })
+    $newProfileFlags = @()
+    $requestedProfiles = @($BashProfile)
+    # Check also validates previously managed Bash profiles without requiring
+    # callers to remember the profile arguments from the original installation.
+    foreach ($flag in $profileFlags) { $requestedProfiles += $flag.identity }
+    foreach ($identity in @($requestedProfiles | Select-Object -Unique)) {
+        $profile = Find-Profile $settings $identity
+        $stableIdentity = Get-Property $profile 'guid'
+        if (-not $stableIdentity) { $stableIdentity = Get-Property $profile 'name' }
+        if ((Get-Property $profile 'autoMarkPrompts') -ceq $false) { continue }
+        if ($Mode -eq 'Check') { throw "Bash profile '$identity' needs autoMarkPrompts=false. Run Install -BashProfile '$identity'." }
+        if (@($profileFlags | Where-Object identity -EQ $stableIdentity).Count -gt 0) {
+            throw "Managed Bash profile '$identity' was changed. Restore autoMarkPrompts=false or uninstall before reconfiguring."
+        }
+        $newProfileFlags += [pscustomobject]@{
+            identity = $stableIdentity
+            existed = $null -ne $profile.PSObject.Properties['autoMarkPrompts']
+            previous = Get-Property $profile 'autoMarkPrompts'
+        }
+        Set-Property $profile 'autoMarkPrompts' $false
+    }
+    if ($Mode -eq 'Check' -or ($entries.Count -eq 0 -and $flags.Count -eq 0 -and $newProfileFlags.Count -eq 0)) {
         Write-Host "Configured: $Path"; return
     }
-    $manifest = [pscustomobject]@{ version = 1; commandKey = $CommandKey; outputKey = $OutputKey; entries = @($entries); flags = @($flags); createdProfiles = $createdProfiles; createdDefaults = $createdDefaults; createdCollections = @($createdCollections | Select-Object -Unique) }
-    # Save the ownership ledger first; if settings replacement fails, remove it.
+    if ($null -ne $state) {
+        $manifest = $state
+        Set-Property $manifest 'profileFlags' @($profileFlags + $newProfileFlags)
+    } else {
+        $manifest = [pscustomobject]@{ version = 1; commandKey = $CommandKey; outputKey = $OutputKey; entries = @($entries); flags = @($flags); profileFlags = @($newProfileFlags); createdProfiles = $createdProfiles; createdDefaults = $createdDefaults; createdCollections = @($createdCollections | Select-Object -Unique) }
+    }
+    # Save ownership before replacing settings; roll back the ledger on failure.
     [IO.File]::WriteAllText($statePath, (ConvertTo-Json -InputObject $manifest -Depth 100), (New-Object Text.UTF8Encoding($false)))
     try { Write-Settings $Path $original $settings }
-    catch { Remove-Item -LiteralPath $statePath; throw }
+    catch {
+        if ($null -eq $state) { Remove-Item -LiteralPath $statePath }
+        else { [IO.File]::WriteAllText($statePath, $previousStateText, (New-Object Text.UTF8Encoding($false))) }
+        throw
+    }
     Write-Host "Installed: $Path"
 }
 

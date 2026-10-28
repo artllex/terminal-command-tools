@@ -110,6 +110,25 @@ Jeśli takie skróty i opcje już istnieją, nie zapisuje pliku ponownie. Inne j
 
 Wbudowane przypisania Terminala na wybranych klawiszach są zastępowane przez nowe przypisania użytkownika. Pozostałe skróty są zachowane. Dla niestandardowych klawiszy podawaj te same parametry również przy `-Mode Check` i ponownej instalacji.
 
+### SSH do Basha: dokładne zaznaczanie poleceń i wyników
+
+Dla sesji SSH z pełną integracją Basha używaj osobnego profilu Windows Terminal, który bezpośrednio uruchamia `ssh użytkownik@serwer`. Następnie wskaż jego nazwę lub GUID:
+
+```powershell
+.\install-windows.cmd -BashProfile "cloud"
+.\install-windows.cmd -Mode Check -BashProfile "cloud"
+```
+
+Ta opcja ustawia `autoMarkPrompts=false` **tylko we wskazanym istniejącym profilu**. Automatyczna heurystyka Enter może oznaczyć echo polecenia SSH jako wynik, zanim Bash wyśle własny znacznik początku wyniku. Objaw: Ctrl+Shift+O obejmuje polecenie, a Ctrl+Shift+I nie zaznacza niczego. Jawne znaczniki Basha działają również bez tej heurystyki. Ustawienia pozostałych profili pozostają zachowane.
+
+Instalator nie tworzy połączenia SSH ani nie zgaduje nazwy profilu. Nazwa musi być jednoznaczna; można użyć GUID z `settings.json`. Przy kilku profilach wywołaj skrypt PowerShell z tablicą: `.\install-windows.ps1 -BashProfile "cloud","drugi-serwer"`. Dla sesji `ssh` uruchomionej wewnątrz zwykłego profilu PowerShell nadal obowiązują ustawienia tego profilu — otwórz dedykowany profil SSH.
+
+Poprawkę można zastosować do istniejącej instalacji bez odinstalowania. `Check` sprawdza też wcześniej objęte poprawką profile, a `Uninstall` przywraca ich wcześniejsze wartości, zachowując późniejsze edycje użytkownika. Po zmianie otwórz **nową kartę**; stare oznaczenia tekstu nie są naprawiane wstecznie.
+
+W nowej sesji wykonaj `printf 'PIERWSZA LINIA\nDRUGA LINIA\n'`. Po powrocie promptu sprawdź oddzielnie **Esc → Ctrl+Shift+O** (obie linie wyniku) oraz **Esc → Ctrl+Shift+I** (samo polecenie).
+
+Ta opcja jest dostępna w bieżącym kodzie repozytorium; paczka wydania v1.2.0 jej nie zawiera. Do czasu następnego wydania użyj aktualnego klonu repozytorium.
+
 ### Różne instalacje Terminala
 
 Automatyczne wykrywanie obsługuje Stable ze sklepu, Preview i zwykłą instalację bez pakietu. Przy kilku znalezionych plikach wybierz kanał:

@@ -111,6 +111,25 @@ An explicit conflicting assignment causes installation to stop for that settings
 
 Built-in Terminal assignments on the chosen keys are overridden by the new user bindings. Other shortcuts remain unchanged. For custom keys, pass the same key parameters when checking or reinstalling.
 
+### SSH to Bash: accurate command and output selection
+
+Use a dedicated Windows Terminal profile that directly starts `ssh user@server` for SSH sessions with full Bash integration. Then select that existing profile by its name or GUID:
+
+```powershell
+.\install-windows.cmd -BashProfile "cloud"
+.\install-windows.cmd -Mode Check -BashProfile "cloud"
+```
+
+This sets `autoMarkPrompts=false` **only in the selected profile**. The automatic Enter heuristic can classify the echoed SSH command as output before Bash sends its explicit output-start marker. Symptoms include Ctrl+Shift+O selecting the command and Ctrl+Shift+I selecting nothing. Explicit Bash markers still work with the heuristic disabled. Other profiles retain their settings.
+
+The installer does not create an SSH connection or guess profile names. Names must be unambiguous; you can use the GUID from `settings.json`. For multiple profiles, call the PowerShell script with an array: `.\install-windows.ps1 -BashProfile "cloud","second-server"`. Running `ssh` inside a regular PowerShell profile still uses that profile's settings; open the dedicated SSH profile instead.
+
+You can apply the fix to an existing installation without uninstalling it. `Check` also validates previously managed Bash profiles; `Uninstall` restores their earlier values while preserving later user edits. Open a **new tab** after applying the change: existing text markers are not repaired retroactively.
+
+In a new session, run `printf 'FIRST LINE\nSECOND LINE\n'`. After the prompt returns, test **Esc → Ctrl+Shift+O** (both output lines) and **Esc → Ctrl+Shift+I** (only the command) separately.
+
+This option is in the current repository source; the v1.2.0 release package does not include it. Use an up-to-date clone until the next release.
+
 ### Stable, Preview, unpackaged and portable installations
 
 Automatic detection covers the Store Stable version, Preview and the standard unpackaged location. If more than one settings file is found, choose a channel:

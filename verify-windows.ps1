@@ -96,6 +96,58 @@ try {
     Assert ($single.actions[0].keys -eq 'ctrl+i') 'single modifier shortcut normalized correctly'
     & $installer -SettingsPath $path -Mode Uninstall
     Write-Host 'PASS: single-modifier shortcuts'
+    foreach ($previousValue in @('absent', 'true', 'false')) {
+        $override = if ($previousValue -eq 'absent') { '' } else { ',"autoMarkPrompts":' + $previousValue }
+        $path = Save-Fixture "bash-$previousValue.json" ('{"profiles":{"defaults":{"autoMarkPrompts":true},"list":[{"guid":"{bash}","name":"Remote Bash"' + $override + '},{"guid":"{pwsh}","name":"PowerShell","autoMarkPrompts":true}]}}')
+        & $installer -SettingsPath $path -BashProfile 'Remote Bash'
+        $installed = Get-Content $path -Raw | ConvertFrom-Json
+        Assert ($installed.profiles.list[0].autoMarkPrompts -ceq $false) 'Bash profile disables Enter heuristic'
+        Assert ($installed.profiles.defaults.autoMarkPrompts -ceq $true) 'global defaults retained'
+        Assert ($installed.profiles.list[1].autoMarkPrompts -ceq $true) 'other profile retained'
+        $hash = (Get-FileHash $path).Hash
+        & $installer -SettingsPath $path -BashProfile '{bash}'
+        & $installer -SettingsPath $path -Mode Check
+        Assert ((Get-FileHash $path).Hash -eq $hash) 'Bash profile repeat/check are idempotent'
+        & $installer -SettingsPath $path -Mode Uninstall
+        $restored = Get-Content $path -Raw | ConvertFrom-Json
+        if ($previousValue -eq 'absent') {
+            Assert ($null -eq $restored.profiles.list[0].PSObject.Properties['autoMarkPrompts']) 'inherited value restored'
+        } else {
+            Assert ($restored.profiles.list[0].autoMarkPrompts -eq ($previousValue -eq 'true')) 'explicit profile value restored'
+        }
+    }
+    $path = Save-Fixture 'upgrade.json' '{"profiles":{"list":[{"guid":"{bash}","name":"Remote Bash"}]}}'
+    & $installer -SettingsPath $path
+    # Simulate a v1.2.0 ledger with no per-profile extension.
+    $ledgerPath = "$path.terminal-command-marks.state.json"
+    $ledger = Get-Content $ledgerPath -Raw | ConvertFrom-Json
+    $ledger.PSObject.Properties.Remove('profileFlags')
+    [IO.File]::WriteAllText($ledgerPath, (ConvertTo-Json $ledger -Depth 100))
+    & $installer -SettingsPath $path -BashProfile 'Remote Bash'
+    $upgraded = Get-Content $ledgerPath -Raw | ConvertFrom-Json
+    Assert ($upgraded.entries.Count -eq 2) 'upgrade retains ownership of original shortcuts'
+    Assert ($upgraded.flags.Count -eq 2) 'upgrade retains original default values'
+    & $installer -SettingsPath $path -Mode Check
+    $changed = Get-Content $path -Raw | ConvertFrom-Json
+    $changed.profiles.list[0].autoMarkPrompts = $true
+    [IO.File]::WriteAllText($path, (ConvertTo-Json $changed -Depth 100))
+    $failed = $false
+    try { & $installer -SettingsPath $path -Mode Check } catch { $failed = $true }
+    Assert $failed 'Check detects edited managed Bash profile'
+    & $installer -SettingsPath $path -Mode Uninstall
+    $restored = Get-Content $path -Raw | ConvertFrom-Json
+    Assert ($restored.profiles.list[0].autoMarkPrompts -ceq $true) 'uninstall preserves later user edit'
+    Assert ($null -eq $restored.PSObject.Properties['actions']) 'upgraded shortcut ownership preserved for uninstall'
+    foreach ($names in @(@('Missing'), @('Duplicate'))) {
+        $path = Save-Fixture ('invalid-profile-' + $names[0] + '.json') '{"profiles":{"list":[{"name":"Duplicate"},{"name":"Duplicate"}]}}'
+        $hash = (Get-FileHash $path).Hash
+        $failed = $false
+        try { & $installer -SettingsPath $path -BashProfile $names[0] } catch { $failed = $true }
+        Assert $failed 'missing or ambiguous profile rejected'
+        Assert ((Get-FileHash $path).Hash -eq $hash) 'invalid profile leaves settings unchanged'
+        Assert (-not (Test-Path "$path.terminal-command-marks.state.json")) 'invalid profile leaves no ledger'
+    }
+    Write-Host 'PASS: Bash profile overrides, upgrade from old ledger, user edits and profile validation'
     # Redirect discovery to our own fixtures, never the actual user's settings.
     $env:LOCALAPPDATA = Join-Path $testRoot 'fake-localappdata'
     $stable = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'
