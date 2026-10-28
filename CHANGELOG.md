@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.2.1 — 2026-10-29
 
 - Windows: `-BashProfile` selects an existing profile by name or GUID and disables the automatic Enter heuristic only there. This prevents SSH/Bash command text from being selected as output while preserving other profiles.
 - Existing installations can add the profile fix without uninstalling; checking and selective uninstall support the earlier ownership ledger and preserve subsequent user edits.
 - Added regression coverage for inherited/explicit profile values, old-ledger upgrades, ambiguous profiles and uninstall; updated Polish/English instructions with a two-line SSH selection check.
+
+- Rebuilt Windows, Bash and Ubuntu Desktop packages as v1.2.1 with matching bilingual download links and SHA-256 checksums.
 
 ## 1.2.0 — 2026-10-17
 

@@ -6,17 +6,17 @@
 
 Select individual commands and their output in Windows Terminal or the dedicated Ubuntu/WezTerm launcher, including inside SSH sessions. Install system-wide Bash integration on the machine running the shell, and configure the appropriate terminal client with the Windows or Ubuntu desktop installer.
 
-## Choose your download — v1.2.0
+## Choose your download — v1.2.1
 
 | Package | Download | Where to use it |
 | --- | --- | --- |
-| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-windows-1.2.0.zip) | Each Windows computer: Terminal shortcut installer. |
-| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz) | Linux server: Bash integration without a graphical terminal. |
-| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-ubuntu-desktop-1.2.0.tar.gz) | Ubuntu desktop computer: WezTerm launcher plus Bash integration. |
+| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Each Windows computer: Terminal shortcut installer. |
+| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Linux server: Bash integration without a graphical terminal. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Ubuntu desktop computer: WezTerm launcher plus Bash integration. |
 
 **Windows → SSH → Ubuntu:** Windows package on the computer, Bash package on the server. **Ubuntu desktop:** only Ubuntu Desktop is needed on that computer. Extract tar.gz archives with `tar -xzf package-name.tar.gz` and enter the created directory. On Windows, use “Extract All” for the ZIP.
 
-[Download SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/SHA256SUMS.txt) — checksums for all three packages. On Linux, `--ignore-missing` checks only archives you downloaded.
+[Download SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — checksums for all three packages. On Linux, `--ignore-missing` checks only archives you downloaded.
 
 ## 1. Download on the Linux server
 
@@ -27,7 +27,7 @@ cd terminal-command-tools
 
 This repository is private. Cloning requires repository access and GitHub authentication. For Git over HTTPS, use a credential manager or token rather than your GitHub account password. Do not put a token into a command URL.
 
-Alternatively, download the **Bash** package from the table above and transfer it to the server. Extract it with `tar -xzf terminal-command-tools-bash-1.2.0.tar.gz` and enter `terminal-command-tools-bash-1.2.0`. It includes the installer, tests and focused English/Polish instructions. Installation does not require Git. For an Ubuntu desktop, choose Ubuntu Desktop instead; it already includes Bash integration.
+Alternatively, download the **Bash** package from the table above and transfer it to the server. Extract it with `tar -xzf terminal-command-tools-bash-1.2.1.tar.gz` and enter `terminal-command-tools-bash-1.2.1`. It includes the installer, tests and focused English/Polish instructions. Installation does not require Git. For an Ubuntu desktop, choose Ubuntu Desktop instead; it already includes Bash integration.
 
 ## 2. Install Bash integration on the server
 
@@ -128,7 +128,7 @@ You can apply the fix to an existing installation without uninstalling it. `Chec
 
 In a new session, run `printf 'FIRST LINE\nSECOND LINE\n'`. After the prompt returns, test **Esc → Ctrl+Shift+O** (both output lines) and **Esc → Ctrl+Shift+I** (only the command) separately.
 
-This option is in the current repository source; the v1.2.0 release package does not include it. Use an up-to-date clone until the next release.
+The `-BashProfile` option is available starting with v1.2.1, including the Windows ZIP package.
 
 ### Stable, Preview, unpackaged and portable installations
 
@@ -291,7 +291,7 @@ The current version is recorded in `VERSION`. Each release has the three package
 Check a downloaded ZIP on Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-windows-1.2.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-windows-1.2.1.zip -Algorithm SHA256
 ```
 
 Compare the result with `SHA256SUMS.txt`. On Linux:

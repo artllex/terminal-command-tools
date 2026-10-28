@@ -1,6 +1,6 @@
 # Terminal Command Tools — Windows
 
-[Polski](README.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.0/LICENSE)
+[Polski](README.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
 
 This package configures Windows Terminal shortcuts for the current Windows user. It does not include the Bash or Ubuntu Desktop installers.
 
@@ -44,9 +44,9 @@ Requires Windows PowerShell 5.1 or PowerShell 7 and Windows Terminal 1.21+. Modi
 
 ## Windows → SSH → Linux
 
-The Linux server needs the separate [Bash package](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz). Install it there and reconnect SSH. The Windows installer does not add markers to the local PowerShell profile.
+The Linux server needs the separate [Bash package](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz). Install it there and reconnect SSH. The Windows installer does not add markers to the local PowerShell profile.
 
-Use a dedicated Terminal profile that directly starts `ssh user@server`. With the current repository source (not yet in the v1.2.0 package), apply the fix by specifying the existing profile name or GUID:
+Use a dedicated Terminal profile that directly starts `ssh user@server`. Starting with v1.2.1, apply the fix by specifying the existing profile name or GUID:
 
 ```powershell
 .\install-windows.cmd -BashProfile "cloud"
@@ -57,4 +57,4 @@ This sets `autoMarkPrompts=false` only in that profile, preventing the Enter heu
 
 Open a new tab with this profile and run `printf 'FIRST LINE\nSECOND LINE\n'`. After the prompt returns, **Esc → Ctrl+Shift+O** should select both output lines; **Esc → Ctrl+Shift+I** should select only the command. Existing text markers are not repaired retroactively.
 
-[Full English guide](https://github.com/Artllex/terminal-command-tools/blob/v1.2.0/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.0)
+[Full English guide](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.1)

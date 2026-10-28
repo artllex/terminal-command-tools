@@ -6,17 +6,17 @@
 
 Narzędzia do zaznaczania poszczególnych poleceń i ich wyników: integracja Basha, konfigurator skrótów Windows Terminal oraz osobny launcher WezTerm na pulpit Ubuntu. Działają również przez SSH. Instalacja znaczników Basha obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych i zachowuje wygląd promptu.
 
-## Wybierz paczkę do pobrania — v1.2.0
+## Wybierz paczkę do pobrania — v1.2.1
 
 | Paczka | Pobierz | Gdzie użyć |
 | --- | --- | --- |
-| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-windows-1.2.0.zip) | Na każdym komputerze Windows: instalator skrótów Terminala. |
-| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-bash-1.2.0.tar.gz) | Na serwerze Linux: integracja Basha bez terminala graficznego. |
-| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/terminal-command-tools-ubuntu-desktop-1.2.0.tar.gz) | Na komputerze z pulpitem Ubuntu: launcher WezTerm oraz Bash. |
+| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Na każdym komputerze Windows: instalator skrótów Terminala. |
+| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Na serwerze Linux: integracja Basha bez terminala graficznego. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Na komputerze z pulpitem Ubuntu: launcher WezTerm oraz Bash. |
 
 **Windows → SSH → Ubuntu:** paczka Windows na komputer, paczka Bash na serwer. **Pulpit Ubuntu:** wystarczy Ubuntu Desktop na tym komputerze. Archiwa tar.gz rozpakuj przez `tar -xzf nazwa-paczki.tar.gz` i wejdź do utworzonego katalogu. ZIP na Windows rozpakuj przez „Wyodrębnij wszystkie”.
 
-[Pobierz SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.0/SHA256SUMS.txt) — zawiera sumy wszystkich trzech paczek. Weryfikacja Linux z `--ignore-missing` sprawdza tylko pobrane archiwa.
+[Pobierz SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — zawiera sumy wszystkich trzech paczek. Weryfikacja Linux z `--ignore-missing` sprawdza tylko pobrane archiwa.
 
 ## 1. Pobierz na serwer Linux
 
@@ -27,7 +27,7 @@ cd terminal-command-tools
 
 Repozytorium jest prywatne: potrzebujesz dostępu do niego i uwierzytelnienia GitHub. Przy HTTPS użyj menedżera poświadczeń lub tokena, nie hasła konta GitHub. Nie umieszczaj tokena w adresie polecenia.
 
-Alternatywnie pobierz paczkę **Bash** z tabeli powyżej i prześlij ją na serwer. Rozpakuj ją poleceniem `tar -xzf terminal-command-tools-bash-1.2.0.tar.gz`, a następnie przejdź do `terminal-command-tools-bash-1.2.0`. Paczka zawiera instalator, test i własne instrukcje PL/ENG. Instalator nie wymaga Gita. Dla pulpitu Ubuntu wybierz paczkę Ubuntu Desktop, która zawiera już integrację Basha.
+Alternatywnie pobierz paczkę **Bash** z tabeli powyżej i prześlij ją na serwer. Rozpakuj ją poleceniem `tar -xzf terminal-command-tools-bash-1.2.1.tar.gz`, a następnie przejdź do `terminal-command-tools-bash-1.2.1`. Paczka zawiera instalator, test i własne instrukcje PL/ENG. Instalator nie wymaga Gita. Dla pulpitu Ubuntu wybierz paczkę Ubuntu Desktop, która zawiera już integrację Basha.
 
 ## 2. Zainstaluj
 
@@ -127,7 +127,7 @@ Poprawkę można zastosować do istniejącej instalacji bez odinstalowania. `Che
 
 W nowej sesji wykonaj `printf 'PIERWSZA LINIA\nDRUGA LINIA\n'`. Po powrocie promptu sprawdź oddzielnie **Esc → Ctrl+Shift+O** (obie linie wyniku) oraz **Esc → Ctrl+Shift+I** (samo polecenie).
 
-Ta opcja jest dostępna w bieżącym kodzie repozytorium; paczka wydania v1.2.0 jej nie zawiera. Do czasu następnego wydania użyj aktualnego klonu repozytorium.
+Opcja `-BashProfile` jest dostępna od wydania v1.2.1, również w paczce Windows ZIP.
 
 ### Różne instalacje Terminala
 
@@ -309,7 +309,7 @@ Aktualna wersja znajduje się w pliku `VERSION`. Jedno wydanie ma trzy paczki op
 Sprawdzenie pobranej paczki na Windows:
 
 ```powershell
-Get-FileHash .\terminal-command-tools-windows-1.2.0.zip -Algorithm SHA256
+Get-FileHash .\terminal-command-tools-windows-1.2.1.zip -Algorithm SHA256
 ```
 
 Porównaj wynik z `SHA256SUMS.txt`. Na Linux:
