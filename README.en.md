@@ -25,7 +25,7 @@ git clone https://github.com/artllex/terminal-command-tools.git
 cd terminal-command-tools
 ```
 
-This repository is private. Cloning requires repository access and GitHub authentication. For Git over HTTPS, use a credential manager or token rather than your GitHub account password. Do not put a token into a command URL.
+You can clone the repository over HTTPS without signing in to GitHub.
 
 Alternatively, download the **Bash** package from the table above and transfer it to the server. Extract it with `tar -xzf terminal-command-tools-bash-1.2.1.tar.gz` and enter `terminal-command-tools-bash-1.2.1`. It includes the installer, tests and focused English/Polish instructions. Installation does not require Git. For an Ubuntu desktop, choose Ubuntu Desktop instead; it already includes Bash integration.
 
@@ -286,7 +286,7 @@ Look for `__tcm_prompt` in the hooks and `133` markers in the prompts. Do not re
 
 ## Packages and releases
 
-The current version is recorded in `VERSION`. Each release has the three packages in the download table. Each contains only its relevant installers and tests, focused English/Polish instructions, license, version and changelog. Ubuntu Desktop also contains the Bash integration. This repository remains private: releases and downloads require repository access.
+The current version is recorded in `VERSION`. Each release has the three packages in the download table. Each contains only its relevant installers and tests, focused English/Polish instructions, license, version and changelog. Ubuntu Desktop also contains the Bash integration.
 
 Check a downloaded ZIP on Windows:
 
