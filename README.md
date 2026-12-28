@@ -2,7 +2,7 @@
 
 [Polski](README.md) | [English](README.en.md) · Licencja: [MIT](LICENSE)
 
-**Wydania:** [najnowsze wydanie — trzy paczki](https://github.com/Artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
+**Wydania:** [najnowsze wydanie — trzy paczki](https://github.com/artllex/terminal-command-tools/releases/latest) · [historia zmian](CHANGELOG.md).
 
 Narzędzia do zaznaczania poszczególnych poleceń i ich wyników: integracja Basha, konfigurator skrótów Windows Terminal oraz osobny launcher WezTerm na pulpit Ubuntu. Działają również przez SSH. Instalacja znaczników Basha obejmuje wszystkich użytkowników serwera korzystających ze standardowych plików startowych i zachowuje wygląd promptu.
 
@@ -10,18 +10,18 @@ Narzędzia do zaznaczania poszczególnych poleceń i ich wyników: integracja Ba
 
 | Paczka | Pobierz | Gdzie użyć |
 | --- | --- | --- |
-| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Na każdym komputerze Windows: instalator skrótów Terminala. |
-| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Na serwerze Linux: integracja Basha bez terminala graficznego. |
-| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Na komputerze z pulpitem Ubuntu: launcher WezTerm oraz Bash. |
+| Windows | [Windows ZIP](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Na każdym komputerze Windows: instalator skrótów Terminala. |
+| Bash | [Bash tar.gz](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Na serwerze Linux: integracja Basha bez terminala graficznego. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Na komputerze z pulpitem Ubuntu: launcher WezTerm oraz Bash. |
 
 **Windows → SSH → Ubuntu:** paczka Windows na komputer, paczka Bash na serwer. **Pulpit Ubuntu:** wystarczy Ubuntu Desktop na tym komputerze. Archiwa tar.gz rozpakuj przez `tar -xzf nazwa-paczki.tar.gz` i wejdź do utworzonego katalogu. ZIP na Windows rozpakuj przez „Wyodrębnij wszystkie”.
 
-[Pobierz SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — zawiera sumy wszystkich trzech paczek. Weryfikacja Linux z `--ignore-missing` sprawdza tylko pobrane archiwa.
+[Pobierz SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — zawiera sumy wszystkich trzech paczek. Weryfikacja Linux z `--ignore-missing` sprawdza tylko pobrane archiwa.
 
 ## 1. Pobierz na serwer Linux
 
 ```bash
-git clone https://github.com/Artllex/terminal-command-tools.git
+git clone https://github.com/artllex/terminal-command-tools.git
 cd terminal-command-tools
 ```
 

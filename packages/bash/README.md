@@ -1,6 +1,6 @@
 # Terminal Command Tools — Bash
 
-[English](README.en.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
+[English](README.en.md) · [MIT](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
 
 Paczka instaluje systemowe znaczniki poleceń i wyników dla Basha na Linux, również w sesjach SSH. Nie instaluje terminala graficznego ani jego skrótów.
 
@@ -36,8 +36,8 @@ Testy działają w oddzielnych powłokach i nie instalują integracji. Po odinst
 
 ## Skąd wziąć skróty
 
-Na komputerze Windows zainstaluj [paczkę Windows](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip). Dla pulpitu Ubuntu wybierz [Ubuntu Desktop](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz), który już zawiera tę integrację Basha — nie musisz wtedy pobierać obu paczek na ten sam komputer.
+Na komputerze Windows zainstaluj [paczkę Windows](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip). Dla pulpitu Ubuntu wybierz [Ubuntu Desktop](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz), który już zawiera tę integrację Basha — nie musisz wtedy pobierać obu paczek na ten sam komputer.
 
 W obsługiwanym terminalu wykonaj osobno `echo PIERWSZY`, potem `echo DRUGI`. Po powrocie promptu Ctrl+Shift+O powinno zaznaczyć wynik `DRUGI`, a Ctrl+Shift+I polecenie `echo DRUGI`. Domyślny GNOME Terminal nie ma tych akcji.
 
-[Pełna instrukcja PL](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/README.md) · [Wydanie i SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.1)
+[Pełna instrukcja PL](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/README.md) · [Wydanie i SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/tag/v1.2.1)

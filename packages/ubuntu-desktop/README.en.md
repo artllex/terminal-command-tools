@@ -1,6 +1,6 @@
 # Terminal Command Tools — Ubuntu Desktop
 
-[Polski](README.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
+[Polski](README.md) · [MIT](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
 
 Includes Bash integration and a separate **Terminal Command Tools (WezTerm)** Ubuntu desktop launcher. It leaves the default terminal, GNOME settings and existing WezTerm configuration unchanged.
 
@@ -54,6 +54,6 @@ Requires a Linux desktop, Python 3, Bash 4.4+ (array hooks require 5.1+), and na
 
 ## SSH and package selection
 
-Install only the [Bash package](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) on a remote headless server. Install this Desktop package on the computer whose screen you use. Running it over SSH on a server does not open a terminal on the client.
+Install only the [Bash package](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) on a remote headless server. Install this Desktop package on the computer whose screen you use. Running it over SSH on a server does not open a terminal on the client.
 
-[Full English guide](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.1)
+[Full English guide](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/tag/v1.2.1)

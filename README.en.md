@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [Polski](README.md) · License: [MIT](LICENSE)
 
-**Releases:** [latest release — three packages](https://github.com/Artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
+**Releases:** [latest release — three packages](https://github.com/artllex/terminal-command-tools/releases/latest) · [changelog](CHANGELOG.md).
 
 Select individual commands and their output in Windows Terminal or the dedicated Ubuntu/WezTerm launcher, including inside SSH sessions. Install system-wide Bash integration on the machine running the shell, and configure the appropriate terminal client with the Windows or Ubuntu desktop installer.
 
@@ -10,18 +10,18 @@ Select individual commands and their output in Windows Terminal or the dedicated
 
 | Package | Download | Where to use it |
 | --- | --- | --- |
-| Windows | [Windows ZIP](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Each Windows computer: Terminal shortcut installer. |
-| Bash | [Bash tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Linux server: Bash integration without a graphical terminal. |
-| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Ubuntu desktop computer: WezTerm launcher plus Bash integration. |
+| Windows | [Windows ZIP](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip) | Each Windows computer: Terminal shortcut installer. |
+| Bash | [Bash tar.gz](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz) | Linux server: Bash integration without a graphical terminal. |
+| Ubuntu Desktop | [Ubuntu Desktop tar.gz](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz) | Ubuntu desktop computer: WezTerm launcher plus Bash integration. |
 
 **Windows → SSH → Ubuntu:** Windows package on the computer, Bash package on the server. **Ubuntu desktop:** only Ubuntu Desktop is needed on that computer. Extract tar.gz archives with `tar -xzf package-name.tar.gz` and enter the created directory. On Windows, use “Extract All” for the ZIP.
 
-[Download SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — checksums for all three packages. On Linux, `--ignore-missing` checks only archives you downloaded.
+[Download SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/SHA256SUMS.txt) — checksums for all three packages. On Linux, `--ignore-missing` checks only archives you downloaded.
 
 ## 1. Download on the Linux server
 
 ```bash
-git clone https://github.com/Artllex/terminal-command-tools.git
+git clone https://github.com/artllex/terminal-command-tools.git
 cd terminal-command-tools
 ```
 

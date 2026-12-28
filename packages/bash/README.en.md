@@ -1,6 +1,6 @@
 # Terminal Command Tools — Bash
 
-[Polski](README.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
+[Polski](README.md) · [MIT](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
 
 System-wide command/output markers for Bash on Linux, including SSH sessions. This package does not install a graphical terminal or its shortcuts.
 
@@ -36,8 +36,8 @@ Tests use separate shells without installing anything. Close old sessions after 
 
 ## Configure the terminal shortcuts
 
-On Windows, install the [Windows package](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip). For the Ubuntu desktop, use [Ubuntu Desktop](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz), which already includes this Bash integration; both Linux packages are not needed on the same computer.
+On Windows, install the [Windows package](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-windows-1.2.1.zip). For the Ubuntu desktop, use [Ubuntu Desktop](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-ubuntu-desktop-1.2.1.tar.gz), which already includes this Bash integration; both Linux packages are not needed on the same computer.
 
 Run `echo FIRST`, then `echo SECOND` as separate commands in a supported terminal. Once the prompt returns, Ctrl+Shift+O should select `SECOND`; Ctrl+Shift+I should select `echo SECOND`. Default GNOME Terminal does not expose these actions.
 
-[Full English guide](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.1)
+[Full English guide](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/README.en.md) · [Release and SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/tag/v1.2.1)

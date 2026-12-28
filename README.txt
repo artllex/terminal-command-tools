@@ -5,7 +5,7 @@ Complete English instructions: README.en.md
 License: MIT (LICENSE)
 
 Releases / wydania:
-  https://github.com/Artllex/terminal-command-tools/releases/latest
+  https://github.com/artllex/terminal-command-tools/releases/latest
   Windows: terminal-command-tools-windows-<version>.zip
   Bash: terminal-command-tools-bash-<version>.tar.gz
   Ubuntu Desktop: terminal-command-tools-ubuntu-desktop-<version>.tar.gz

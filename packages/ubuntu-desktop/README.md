@@ -1,6 +1,6 @@
 # Terminal Command Tools — Ubuntu Desktop
 
-[English](README.en.md) · [MIT](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
+[English](README.en.md) · [MIT](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/LICENSE)
 
 Paczka zawiera integrację Basha oraz osobny launcher **Terminal Command Tools (WezTerm)** dla pulpitu Ubuntu. Nie zmienia domyślnego terminala i nie edytuje ustawień GNOME ani istniejącego WezTerm.
 
@@ -54,6 +54,6 @@ Wymagania: pulpit Linux, Python 3, Bash 4.4+ (tablicowe hooki wymagają 5.1+), n
 
 ## SSH i wybór paczki
 
-Na zdalnym serwerze bez pulpitu zainstaluj tylko [paczkę Bash](https://github.com/Artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz). Tę paczkę Desktop instaluj na komputerze, na którego ekranie pracujesz. Uruchomienie jej przez SSH na serwerze nie otworzy terminala na komputerze klienta.
+Na zdalnym serwerze bez pulpitu zainstaluj tylko [paczkę Bash](https://github.com/artllex/terminal-command-tools/releases/download/v1.2.1/terminal-command-tools-bash-1.2.1.tar.gz). Tę paczkę Desktop instaluj na komputerze, na którego ekranie pracujesz. Uruchomienie jej przez SSH na serwerze nie otworzy terminala na komputerze klienta.
 
-[Pełna instrukcja PL](https://github.com/Artllex/terminal-command-tools/blob/v1.2.1/README.md) · [Wydanie i SHA256SUMS.txt](https://github.com/Artllex/terminal-command-tools/releases/tag/v1.2.1)
+[Pełna instrukcja PL](https://github.com/artllex/terminal-command-tools/blob/v1.2.1/README.md) · [Wydanie i SHA256SUMS.txt](https://github.com/artllex/terminal-command-tools/releases/tag/v1.2.1)
