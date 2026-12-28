@@ -318,7 +318,7 @@ The former project name was `bash-terminal-integration`. Existing `terminal-comm
 
 ## License and references
 
-Released under the [MIT License](LICENSE), copyright 2026 Artllex.
+Released under the [MIT License](LICENSE), copyright 2026 artllex.
 
 - [Microsoft: shell integration and OSC 133](https://learn.microsoft.com/en-us/windows/terminal/tutorials/shell-integration)
 - [Microsoft: Terminal actions and keybindings](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/actions)

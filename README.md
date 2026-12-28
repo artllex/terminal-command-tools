@@ -336,4 +336,4 @@ Wcześniejsza nazwa projektu to `bash-terminal-integration`. Techniczne nazwy `t
 
 ## Licencja
 
-[MIT](LICENSE), copyright 2026 Artllex. Pełna instrukcja angielska: [README.en.md](README.en.md).
+[MIT](LICENSE), copyright 2026 artllex. Pełna instrukcja angielska: [README.en.md](README.en.md).
