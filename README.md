@@ -25,7 +25,7 @@ git clone https://github.com/artllex/terminal-command-tools.git
 cd terminal-command-tools
 ```
 
-Repozytorium jest prywatne: potrzebujesz dostępu do niego i uwierzytelnienia GitHub. Przy HTTPS użyj menedżera poświadczeń lub tokena, nie hasła konta GitHub. Nie umieszczaj tokena w adresie polecenia.
+Repozytorium można sklonować przez HTTPS bez logowania do GitHuba.
 
 Alternatywnie pobierz paczkę **Bash** z tabeli powyżej i prześlij ją na serwer. Rozpakuj ją poleceniem `tar -xzf terminal-command-tools-bash-1.2.1.tar.gz`, a następnie przejdź do `terminal-command-tools-bash-1.2.1`. Paczka zawiera instalator, test i własne instrukcje PL/ENG. Instalator nie wymaga Gita. Dla pulpitu Ubuntu wybierz paczkę Ubuntu Desktop, która zawiera już integrację Basha.
 
@@ -304,7 +304,7 @@ Mechanizm korzysta ze [znaczników OSC 133 opisanych przez Microsoft](https://le
 
 ## Paczki i wydania
 
-Aktualna wersja znajduje się w pliku `VERSION`. Jedno wydanie ma trzy paczki opisane w tabeli pobierania. Każda zawiera odpowiednie instalatory i testy, własne instrukcje PL/ENG, licencję, wersję oraz historię zmian. Ubuntu Desktop zawiera też pliki paczki Bash. Repozytorium pozostaje prywatne: wydania i ich pliki wymagają dostępu do niego.
+Aktualna wersja znajduje się w pliku `VERSION`. Jedno wydanie ma trzy paczki opisane w tabeli pobierania. Każda zawiera odpowiednie instalatory i testy, własne instrukcje PL/ENG, licencję, wersję oraz historię zmian. Ubuntu Desktop zawiera też pliki paczki Bash.
 
 Sprawdzenie pobranej paczki na Windows:
 
